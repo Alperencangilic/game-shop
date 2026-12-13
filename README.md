@@ -6,11 +6,11 @@ catalog, prices, stock, promotions, orders, user accounts and sales reports.
 
 **Team**
 
-| Student number | Name |
-|----------------|------|
-| ……………… | ……………… |
-| ……………… | ……………… |
-| ……………… | ……………… |
+| Student number | Name | Responsible for |
+|----------------|------|-----------------|
+| ……………… | Alperen ……………… | Database, roles and permissions, admin panel (products, promotions, orders, users, reports, logs) |
+| ……………… | ……………… | Store and customer side: catalog, game page, cart, checkout, library, downloads, recommendations, live stock |
+| ……………… | ……………… | Web design and layout, sign up / sign in / account, warning system (toasts, dialogs, notifications) |
 
 ---
 
@@ -62,15 +62,15 @@ New accounts created on the sign-up page get $50 of demo wallet credit.
 
 | # | Criterion | Where to look |
 |---|-----------|---------------|
-| 1 | HTML, CSS, React and vanilla JavaScript | 60+ React components; one hand-written CSS file (`client/src/index.css`); vanilla JS modules listed in section 6 |
+| 1 | HTML, CSS, React and vanilla JavaScript | ~33 React components and 19 pages; one hand-written CSS file (`client/src/index.css`); vanilla JS modules listed in section 6 |
 | 2 | Working solution to the topic | Catalog with prices, genres and system requirements · purchase + instant download · real-time inventory · accounts with download history and recommendations · admin panel with games, prices, promotions and best-seller reports |
 | 3 | Sign up / sign in, security | bcrypt password hashing, JWT in an httpOnly cookie, rate-limited login, suspended accounts, password strength meter, Caps Lock warning (section 7) |
 | 4 | Warning mechanisms | toasts, confirmation dialogs (some require typing DELETE), inline form errors, "why can't I?" buttons, unsaved-changes guard, offline/server banner, low-stock and price-change warnings (section 5) |
 | 5 | Database and CRUD | 13 SQLite tables with foreign keys, CHECK and UNIQUE constraints and transactions; SELECT / INSERT / UPDATE / DELETE from many pages; a **live SQL log** in the back office shows every statement (section 4) |
 | 6 | Roles and authorization | Guest, Customer, Store manager, Administrator with different permissions, enforced by the server on every request (section 3) |
-| 7 | Components, props, state | components split into `components/common`, `layout`, `store`, `admin`, `charts`; contexts for auth, toasts, dialogs, live updates and the cart |
+| 7 | Components, props, state | components in `client/src/components/` (back-office ones in `components/admin/`), pages in `pages/` and `pages/admin/`; contexts for auth, toasts, dialogs, live updates and the cart |
 | 8 | Documentation and code quality | this README, comments at the top of every file explaining its job |
-| 9 | User friendliness | search with `/` shortcut, filters kept in the URL, skeleton loading, empty states with next steps, keyboard-accessible dialogs and tabs, responsive layout, print-friendly receipts and reports |
+| 9 | User friendliness | search box, filters kept in the URL, loading indicators, empty states with next steps, keyboard-accessible dialogs and tabs, responsive layout, print-friendly receipts and reports |
 
 ---
 
@@ -137,7 +137,7 @@ cannot be deleted (only suspended), so reports stay correct.
 | UPDATE | change price/stock inline, bulk price change, edit game, end promotion, change role, suspend user, edit review, refund, edit profile/password |
 | DELETE | remove from cart, empty cart, remove review, delete game/promotion/user, clear download history, delete notifications, delete own account |
 
-To show the queries during the presentation, open **Back office → Activity & SQL** as the administrator and
+To show the queries during the presentation, open **Admin Panel → Logs** as the administrator and
 use the store in another window: each action's SQL appears within a second (values are hidden).
 
 ---
@@ -145,7 +145,7 @@ use the store in another window: each action's SQL appears within a second (valu
 ## 5. Warnings and feedback
 
 - **Toasts** for every result (success, info, warning, error), with an action button where useful
-  ("View cart") and a timer bar that pauses on hover.
+  ("Go to cart") and a timer bar that pauses on hover.
 - **Confirmation dialogs** before purchases (balance before/after), refunds, deletions, role changes,
   suspensions and price changes. Irreversible deletions require typing `DELETE`.
 - **"Why not?" buttons**: unavailable actions stay clickable and explain the reason, e.g. "Sold out – add it
@@ -179,10 +179,10 @@ search params for filters and tabs), Context API (`AuthContext`, `ToastContext`,
 | `utils/storage.js` | localStorage helpers (recently viewed games) |
 | `api.js` | `fetch` wrapper; streamed download with progress (`ReadableStream`) |
 | `LiveContext.jsx` | `EventSource` (Server-Sent Events) for real-time stock and prices |
-| other | `requestAnimationFrame` download bar, Clipboard API for license keys, `KeyboardEvent.getModifierState` for Caps Lock, keyboard shortcuts, `beforeunload` guard, `window.print()` receipts |
+| other | download progress bar, Clipboard API for license keys, `KeyboardEvent.getModifierState` for Caps Lock, Escape/Enter keys in dialogs and inline edits, `beforeunload` guard, `window.print()` receipts |
 
 **Real-time inventory:** the server pushes an event over Server-Sent Events whenever stock or prices change.
-Every open store page updates the "keys left" meter (it flashes) without a refresh. Try it with two
+Every open store page updates the stock label (it blinks) without a refresh. Try it with two
 browser windows: buy the last copies in one and watch the other.
 
 ---
@@ -222,21 +222,22 @@ client/
   src/main.jsx          providers; App.jsx: routes and guards
   src/context/          auth, toasts, confirm dialogs, live updates, shop state
   src/hooks/            reusable hooks
-  src/components/       common/ layout/ store/ admin/ charts/
+  src/components/       shared and store components; admin/ (forms, inline edit, SVG charts)
   src/pages/            Store, GameDetail, Cart, Library, Downloads, Orders, Wishlist,
                         Account, Login, Register, admin/*
-  src/styles/           base, layout, components, store, admin, print
+  src/index.css         all styles (layout, components, admin, responsive and print rules)
+  src/utils/            csv, validators, permissions, storage, formatting helpers
 ```
 
 ---
 
 ## 9. Suggested presentation flow (≈10 minutes)
 
-1. **Guest:** store page – spotlight, filters (genre + "On sale"), search with `/`. Click *Add to cart* → asked to sign in.
+1. **Guest:** store page – featured games, filters (genre + "On sale"), search. Click *Add to cart* → asked to sign in.
 2. **Sign up** a new account (show the inline errors and the strength meter first).
 3. **Customer** (`customer@gameshop.local`): game page → *System requirements* → *Buy now* → confirmation → order complete → *Download*. Then Library (license key), Download history, Wallet.
 4. Add an expensive game to the cart → "Not enough balance" warning → top up → checkout.
-5. **Second window as admin:** Dashboard updates live; Activity & SQL shows the INSERT/UPDATE/DELETE statements of the purchase.
+5. **Second window as admin:** Dashboard updates live; Logs shows the INSERT/UPDATE/DELETE statements of the purchase.
 6. **Admin:** change a price inline, restock a sold-out game (wishlisting customers get a notification), create a promotion, try to delete a sold game (blocked → hide instead), refund an order, open Reports and export CSV.
 7. **Manager:** locked sections and the "only administrators" messages. **Suspended account:** sign-in blocked with a message.
 
