@@ -28,13 +28,16 @@ npm run dev
 ```
 
 Open **http://localhost:5173**. On the first start the API creates the SQLite database
-(`server/data/store.db`) and fills it with demo data: 26 real games (facts and images from the Steam store), 16 game codes / gift cards (Valorant VP, LoL RP, PUBG Mobile UC, Fortnite V-Bucks, CS2 Prime, Steam Wallet...), 24 users and ~80 orders. Images are loaded from the internet (Steam / Wikimedia); offline a gray box with the name is shown.
+(`server/data/store.db`) and fills it with demo data: 26 real games (facts and images from the Steam store), 16 game codes / gift cards (Valorant VP, LoL RP, PUBG Mobile UC, Fortnite V-Bucks, CS2 Prime, Steam Wallet...), 24 users and ~80 orders. Product images are
+served from `client/public/images/` (downloaded once with `npm run images`); an image that is missing there is loaded
+from the internet (Steam / Wikimedia), and offline a gray box with the name is shown.
 
 | Command            | What it does                                                                  |
 |--------------------|-------------------------------------------------------------------------------|
 | `npm run setup`    | `npm install` in `server/` and `client/`                                      |
 | `npm run dev`      | API on port 4000 + React dev server on port 5173 (Ctrl+C stops both)          |
 | `npm start`        | Builds the React app and serves everything from **http://localhost:4000**     |
+| `npm run images`   | Downloads the demo product images into `client/public/images/` (needs internet once) |
 | `npm run reset-db` | Deletes the database (stop the server first); the next start re-creates it   |
 
 The two parts can also be started separately: `cd server && npm run dev` and `cd client && npm run dev`.
@@ -244,4 +247,4 @@ client/
 - **"Port 4000 is already in use"** – another copy of the server is running. Close it, or start with `PORT=4001` (then change the proxy in `client/vite.config.js`).
 - **`better-sqlite3` install error** – use Node.js 22 or 24 (LTS) so a prebuilt binary is downloaded; run `node -v` to check.
 - **Start from clean demo data** – stop the server, run `npm run reset-db`, start again.
-- **No internet during the presentation** – everything works offline; only the Google Fonts fall back to system fonts.
+- **No internet during the presentation** – everything works offline once `client/public/images/` is filled (`npm run images`); only the Google Fonts fall back to system fonts.

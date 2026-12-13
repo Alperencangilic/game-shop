@@ -9,7 +9,8 @@
     "dev": "node scripts/dev.js",
     "build": "npm run build --prefix client",
     "start": "npm run build && npm start --prefix server",
-    "reset-db": "npm run reset-db --prefix server"
+    "reset-db": "npm run reset-db --prefix server",
+    "images": "npm run images --prefix server"
   },
   "engines": {
     "node": ">=22"

@@ -1,5 +1,6 @@
 // Demo data (runs only when the users table is empty)
 import bcrypt from 'bcryptjs';
+import { productImageUrl } from './images.js';
 import { generateLicenseKey } from './license.js';
 import { PRODUCTS } from './seedData.js';
 
@@ -87,7 +88,7 @@ export function seedDatabase(raw) {
       const r = p.requirements;
       const id = Number(
         insertGame.run(
-          p.title, p.type, p.developer, p.publisher, p.genre, p.description, p.imageUrl, p.platforms.join(','), p.releaseDate,
+          p.title, p.type, p.developer, p.publisher, p.genre, p.description, productImageUrl(p), p.platforms.join(','), p.releaseDate,
           p.ageRating, p.price, p.stock, p.featured, r?.storageGb ?? 1,
           r?.minimum.os ?? '', r?.minimum.cpu ?? '', r?.minimum.gpu ?? '', r?.minimum.ramGb ?? 1, r?.minimum.vramGb ?? 0,
           r?.recommended.os ?? '', r?.recommended.cpu ?? '', r?.recommended.gpu ?? '', r?.recommended.ramGb ?? 1, r?.recommended.vramGb ?? 0,
