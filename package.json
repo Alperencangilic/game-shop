@@ -5,10 +5,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "setup": "npm install --prefix server && npm install --prefix client",
+    "setup": "node scripts/check-node.js && npm install --prefix server && npm install --prefix client",
     "dev": "node scripts/dev.js",
     "build": "npm run build --prefix client",
     "start": "npm run build && npm start --prefix server",
     "reset-db": "npm run reset-db --prefix server"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

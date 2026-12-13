@@ -16,7 +16,8 @@ catalog, prices, stock, promotions, orders, user accounts and sales reports.
 
 ## 1. How to run
 
-Requirements: **Node.js 18 or newer** (tested with Node 22) and npm. Present the project in **Chrome or Edge**.
+Requirements: **Node.js 22 or newer** (LTS 22 or 24) and npm. `better-sqlite3` and Vite do not install on Node 18/20;
+`npm run setup` checks the version first and stops with a message if it is too old (`.nvmrc` pins 22 for nvm users). Present the project in **Chrome or Edge**.
 
 ```bash
 # 1. Install the packages of both parts (only the first time)
@@ -241,6 +242,6 @@ client/
 ## 10. Troubleshooting
 
 - **"Port 4000 is already in use"** – another copy of the server is running. Close it, or start with `PORT=4001` (then change the proxy in `client/vite.config.js`).
-- **`better-sqlite3` install error** – use an LTS version of Node.js (18, 20 or 22) so a prebuilt binary is downloaded.
+- **`better-sqlite3` install error** – use Node.js 22 or 24 (LTS) so a prebuilt binary is downloaded; run `node -v` to check.
 - **Start from clean demo data** – stop the server, run `npm run reset-db`, start again.
 - **No internet during the presentation** – everything works offline; only the Google Fonts fall back to system fonts.
