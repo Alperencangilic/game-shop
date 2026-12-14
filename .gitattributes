@@ -1,0 +1,11 @@
+# Same line endings (LF) for everyone, whether a team member works on Linux, macOS or Windows.
+# Without this, Windows editors can turn every line into CRLF and git shows whole files as changed.
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.db binary

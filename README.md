@@ -19,6 +19,17 @@ catalog, prices, stock, promotions, orders, user accounts and sales reports.
 Requirements: **Node.js 22 or newer** (LTS 22 or 24) and npm. `better-sqlite3` and Vite do not install on Node 18/20;
 `npm run setup` checks the version first and stops with a message if it is too old (`.nvmrc` pins 22 for nvm users). Present the project in **Chrome or Edge**.
 
+**On Ubuntu** (22.04 / 24.04) the `nodejs` package from `apt` is too old, and Firefox is the default browser. Install
+Node.js 22 from NodeSource and Google Chrome once:
+
+```bash
+sudo apt update && sudo apt install -y git curl build-essential python3 lsof psmisc
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+sudo apt install -y ./google-chrome-stable_current_amd64.deb
+```
+
 ```bash
 # 1. Install the packages of both parts (only the first time)
 npm run setup
@@ -245,7 +256,16 @@ client/
 
 ## 10. Troubleshooting
 
-- **"Port 4000 is already in use"** – another copy of the server is running. Close it, or start with `PORT=4001` (then change the proxy in `client/vite.config.js`).
+- **"Port 4000 is already in use"** – another copy of the server is still running. `npm run dev` checks this before
+  starting. On Linux see what holds the port with `lsof -i :4000` and stop it with `fuser -k 4000/tcp` (same for 5173).
+  `npm run dev` stops both apps with their whole process group on Ctrl+C, a closed terminal or a crash, so this should
+  not happen after a normal stop.
 - **`better-sqlite3` install error** – use Node.js 22 or 24 (LTS) so a prebuilt binary is downloaded; run `node -v` to check.
+  If it still tries to compile (`gyp ERR!`), install the build tools and run setup again:
+  `sudo apt install -y build-essential python3 && rm -rf server/node_modules && npm run setup`.
+- **`ENOSPC: System limit for number of file watchers reached`** (Linux) – Vite and `node --watch` watch many files. Raise the limit once:
+  `echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/60-file-watchers.conf && sudo sysctl --system`.
+- **`EACCES` / permission errors in `node_modules`** – never run `npm` with `sudo` inside the project. Fix the owner once:
+  `sudo chown -R "$USER" .` (in the project folder), then `npm run setup` again.
 - **Start from clean demo data** – stop the server, run `npm run reset-db`, start again.
 - **No internet during the presentation** – everything works offline once `client/public/images/` is filled (`npm run images`); only the Google Fonts fall back to system fonts.
