@@ -1,3 +1,4 @@
+// Admin panel - Orders: every order with filters; administrators can refund an order (after a confirmation)
 import { Fragment, useState } from 'react';
 import { api } from '../../api.js';
 import { ErrorBox, Loading } from '../../components/Loading.jsx';

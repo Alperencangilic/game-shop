@@ -1,3 +1,4 @@
+// Table of minimum and recommended system requirements (OS, CPU, GPU, RAM, VRAM, storage) of a game
 export default function Requirements({ game }) {
   const { minimum, recommended, storageGb } = game.requirements;
   const rows = [

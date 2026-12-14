@@ -18,18 +18,18 @@ export default function LineChart({ data, format = String }) {
   return (
     <div>
       <svg viewBox={`0 0 ${W} ${H}`} className="line-chart">
-        <line x1={PAD} y1={H - PAD} x2={W - PAD} y2={H - PAD} stroke="#999" />
-        <line x1={PAD} y1={PAD} x2={PAD} y2={H - PAD} stroke="#999" />
+        <line x1={PAD} y1={H - PAD} x2={W - PAD} y2={H - PAD} style={{ stroke: 'var(--gray-400)' }} />
+        <line x1={PAD} y1={PAD} x2={PAD} y2={H - PAD} style={{ stroke: 'var(--gray-400)' }} />
         <text x={PAD - 5} y={PAD + 4} textAnchor="end" fontSize="11">
           {format(max)}
         </text>
         <text x={PAD - 5} y={H - PAD} textAnchor="end" fontSize="11">
           0
         </text>
-        <polyline points={points} fill="none" stroke="#2563eb" strokeWidth="2" />
+        <polyline points={points} fill="none" strokeWidth="2" style={{ stroke: 'var(--primary)' }} />
         {data.map((d, i) => (
           <g key={d.label}>
-            <circle cx={x(i)} cy={y(d.value)} r={hover === i ? 5 : 3} fill="#2563eb" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />
+            <circle cx={x(i)} cy={y(d.value)} r={hover === i ? 5 : 3} style={{ fill: 'var(--primary)' }} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />
             {i % every === 0 && (
               <text x={x(i)} y={H - PAD + 16} textAnchor="middle" fontSize="11">
                 {d.label.slice(5)}

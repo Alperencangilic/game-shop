@@ -1,3 +1,4 @@
+// Notification bell: unread count, list of messages, mark as read / delete; new messages arrive live and also show a toast
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';

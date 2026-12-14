@@ -86,18 +86,25 @@ shopRouter.delete('/wishlist/:gameId', (req, res) => {
   res.json({ ok: true });
 });
 
-
+// Checkout runs inside ONE database transaction: if any step throws (sold out, price changed,
+// not enough balance) better-sqlite3 rolls back everything, so no half-finished order is saved.
+// Steps: 1) load the products  2) check each can be bought  3) compare the total with what the customer saw
+// 4) check the wallet  5) create the order, take one key from stock per product, add it to the library
+// 6) charge the wallet  7) empty those products from the cart and wishlist
 const checkout = db.transaction((user, gameIds, expectedTotalCents) => {
+  // Named parameters (@g0, @g1 ...) instead of putting ids into the SQL text: protects against SQL injection
   const placeholders = gameIds.map((_, i) => `@g${i}`).join(', ');
   const params = Object.fromEntries(gameIds.map((id, i) => [`g${i}`, id]));
   const games = queryGames({ userId: user.id, includeHidden: true, where: `g.id IN (${placeholders})`, params });
   if (games.length !== gameIds.length) throw new HttpError(404, 'One of the products no longer exists. Refresh your cart.');
 
+  // e.g. hidden by the admin, sold out, or a game the customer already owns
   for (const game of games) {
     const problem = purchaseProblem(game);
     if (problem) throw new HttpError(409, `${game.title}: ${problem}`);
   }
 
+  // Total with the current promotions; the client sends the total it showed, so a price change during shopping is caught
   const total = games.reduce((sum, g) => sum + g.finalPriceCents, 0);
   if (expectedTotalCents !== undefined && expectedTotalCents !== total) {
     throw new HttpError(409, `Prices changed while you were shopping. The new total is ${formatCents(total)}. Check your cart and try again.`, {
@@ -113,7 +120,8 @@ const checkout = db.transaction((user, gameIds, expectedTotalCents) => {
   const orderId = Number(db.prepare('INSERT INTO orders (user_id, total_cents) VALUES (?, ?)').run(user.id, total).lastInsertRowid);
   const entries = [];
   for (const game of games) {
-    // only take a key if one is left
+    // Only take a key if one is left. "AND stock > 0" makes this safe when two customers buy the last copy at the same moment:
+    // the second UPDATE changes 0 rows and the whole order is rolled back.
     const taken = db.prepare('UPDATE games SET stock = stock - 1 WHERE id = ? AND stock > 0').run(game.id);
     if (taken.changes === 0) throw new HttpError(409, `${game.title} just sold out.`);
     db.prepare(
@@ -124,6 +132,7 @@ const checkout = db.transaction((user, gameIds, expectedTotalCents) => {
     entries.push({ entryId: Number(entry.lastInsertRowid), id: game.id, title: game.title, type: game.type, imageUrl: game.imageUrl, licenseKey: key });
   }
 
+  // Money is stored in cents (integers) to avoid floating point errors like 0.1 + 0.2
   db.prepare('UPDATE users SET balance_cents = balance_cents - ? WHERE id = ?').run(total, user.id);
   db.prepare("INSERT INTO wallet_transactions (user_id, amount_cents, type, note, order_id) VALUES (?, ?, 'purchase', ?, ?)").run(
     user.id,
@@ -147,6 +156,7 @@ shopRouter.post('/checkout', (req, res) => {
   const expected = req.body.expectedTotalCents === undefined ? undefined : v.integer(req.body.expectedTotalCents, 'Total', 0, 1e9);
   const { orderId, total, games, entries } = checkout(req.user, gameIds, expected);
 
+  // Tell every open browser the new stock (Server-Sent Events, see events.js) so store pages update without a refresh
   for (const game of games) publish({ type: 'game-updated', gameId: game.id, stock: game.stock - 1 });
   publish({ type: 'orders-changed' });
   publishToUser(req.user.id, { type: 'account-changed' });

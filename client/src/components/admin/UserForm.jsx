@@ -1,3 +1,4 @@
+// Admin form to create a staff or customer account (name, email, role, password) with validation
 import { useState } from 'react';
 import { api } from '../../api.js';
 import { useToast } from '../../context/ToastContext.jsx';

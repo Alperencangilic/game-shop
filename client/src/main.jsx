@@ -1,3 +1,4 @@
+// Entry point: mounts React and wraps the app in the router and the context providers (toasts, confirm, auth, live updates, shop)
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';

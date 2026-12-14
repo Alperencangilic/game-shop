@@ -1,3 +1,4 @@
+// Shows the time left until a promotion ends (uses the useCountdown hook, updates every second)
 import { useCountdown } from '../hooks/useCountdown.js';
 
 export default function Countdown({ endsAt, label = 'Ends in' }) {

@@ -6,17 +6,29 @@ catalog, prices, stock, promotions, orders, user accounts and sales reports.
 
 **Team**
 
-| Student number | Name |
-|----------------|------|
-| 210201008 | Alperen Çangılıç |
-| 220205051 | Azra İdiz |
-| 240201010 | Sudenaz Balcı |
+| Student number | Name | Responsible for |
+|----------------|------|-----------------|
+| 210201008 | Alperen Çangılıç | Database, roles and permissions, admin panel (products, promotions, orders, users, reports, logs) |
+| 220205051 | Azra İdiz | Web design and layout, sign up / sign in / account, warning system (toasts, dialogs, notifications) |
+| 240201010 | Sudenaz Balcı | Store and customer side: catalog, game page, cart, checkout, library, downloads, recommendations, live stock |
 
 ---
 
 ## 1. How to run
 
-Requirements: **Node.js 18 or newer** (tested with Node 22) and npm. Present the project in **Chrome or Edge**.
+Requirements: **Node.js 22 or newer** (LTS 22 or 24) and npm. `better-sqlite3` and Vite do not install on Node 18/20;
+`npm run setup` checks the version first and stops with a message if it is too old (`.nvmrc` pins 22 for nvm users). Present the project in **Chrome or Edge**.
+
+**On Ubuntu** (22.04 / 24.04) the `nodejs` package from `apt` is too old, and Firefox is the default browser. Install
+Node.js 22 from NodeSource and Google Chrome once:
+
+```bash
+sudo apt update && sudo apt install -y git curl build-essential python3 lsof psmisc
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+sudo apt install -y ./google-chrome-stable_current_amd64.deb
+```
 
 ```bash
 # 1. Install the packages of both parts (only the first time)
@@ -27,13 +39,16 @@ npm run dev
 ```
 
 Open **http://localhost:5173**. On the first start the API creates the SQLite database
-(`server/data/store.db`) and fills it with demo data: 26 real games (facts and images from the Steam store), 16 game codes / gift cards (Valorant VP, LoL RP, PUBG Mobile UC, Fortnite V-Bucks, CS2 Prime, Steam Wallet...), 24 users and ~80 orders. Images are loaded from the internet (Steam / Wikimedia); offline a gray box with the name is shown.
+(`server/data/store.db`) and fills it with demo data: 26 real games (facts and images from the Steam store), 16 game codes / gift cards (Valorant VP, LoL RP, PUBG Mobile UC, Fortnite V-Bucks, CS2 Prime, Steam Wallet...), 24 users and ~80 orders. Product images are
+served from `client/public/images/` (downloaded once with `npm run images`); an image that is missing there is loaded
+from the internet (Steam / Wikimedia), and offline a gray box with the name is shown.
 
 | Command            | What it does                                                                  |
 |--------------------|-------------------------------------------------------------------------------|
 | `npm run setup`    | `npm install` in `server/` and `client/`                                      |
 | `npm run dev`      | API on port 4000 + React dev server on port 5173 (Ctrl+C stops both)          |
 | `npm start`        | Builds the React app and serves everything from **http://localhost:4000**     |
+| `npm run images`   | Downloads the demo product images into `client/public/images/` (needs internet once) |
 | `npm run reset-db` | Deletes the database (stop the server first); the next start re-creates it   |
 
 The two parts can also be started separately: `cd server && npm run dev` and `cd client && npm run dev`.
@@ -58,15 +73,15 @@ New accounts created on the sign-up page get $50 of demo wallet credit.
 
 | # | Criterion | Where to look |
 |---|-----------|---------------|
-| 1 | HTML, CSS, React and vanilla JavaScript | 60+ React components; one hand-written CSS file (`client/src/index.css`); vanilla JS modules listed in section 6 |
+| 1 | HTML, CSS, React and vanilla JavaScript | ~33 React components and 19 pages; one hand-written CSS file (`client/src/index.css`); vanilla JS modules listed in section 6 |
 | 2 | Working solution to the topic | Catalog with prices, genres and system requirements · purchase + instant download · real-time inventory · accounts with download history and recommendations · admin panel with games, prices, promotions and best-seller reports |
 | 3 | Sign up / sign in, security | bcrypt password hashing, JWT in an httpOnly cookie, rate-limited login, suspended accounts, password strength meter, Caps Lock warning (section 7) |
 | 4 | Warning mechanisms | toasts, confirmation dialogs (some require typing DELETE), inline form errors, "why can't I?" buttons, unsaved-changes guard, offline/server banner, low-stock and price-change warnings (section 5) |
 | 5 | Database and CRUD | 13 SQLite tables with foreign keys, CHECK and UNIQUE constraints and transactions; SELECT / INSERT / UPDATE / DELETE from many pages; a **live SQL log** in the back office shows every statement (section 4) |
 | 6 | Roles and authorization | Guest, Customer, Store manager, Administrator with different permissions, enforced by the server on every request (section 3) |
-| 7 | Components, props, state | components split into `components/common`, `layout`, `store`, `admin`, `charts`; contexts for auth, toasts, dialogs, live updates and the cart |
+| 7 | Components, props, state | components in `client/src/components/` (back-office ones in `components/admin/`), pages in `pages/` and `pages/admin/`; contexts for auth, toasts, dialogs, live updates and the cart |
 | 8 | Documentation and code quality | this README, comments at the top of every file explaining its job |
-| 9 | User friendliness | search with `/` shortcut, filters kept in the URL, skeleton loading, empty states with next steps, keyboard-accessible dialogs and tabs, responsive layout, print-friendly receipts and reports |
+| 9 | User friendliness | search box, filters kept in the URL, loading indicators, empty states with next steps, keyboard-accessible dialogs and tabs, responsive layout, print-friendly receipts and reports |
 
 ---
 
@@ -133,7 +148,7 @@ cannot be deleted (only suspended), so reports stay correct.
 | UPDATE | change price/stock inline, bulk price change, edit game, end promotion, change role, suspend user, edit review, refund, edit profile/password |
 | DELETE | remove from cart, empty cart, remove review, delete game/promotion/user, clear download history, delete notifications, delete own account |
 
-To show the queries during the presentation, open **Back office → Activity & SQL** as the administrator and
+To show the queries during the presentation, open **Admin Panel → Logs** as the administrator and
 use the store in another window: each action's SQL appears within a second (values are hidden).
 
 ---
@@ -141,7 +156,7 @@ use the store in another window: each action's SQL appears within a second (valu
 ## 5. Warnings and feedback
 
 - **Toasts** for every result (success, info, warning, error), with an action button where useful
-  ("View cart") and a timer bar that pauses on hover.
+  ("Go to cart") and a timer bar that pauses on hover.
 - **Confirmation dialogs** before purchases (balance before/after), refunds, deletions, role changes,
   suspensions and price changes. Irreversible deletions require typing `DELETE`.
 - **"Why not?" buttons**: unavailable actions stay clickable and explain the reason, e.g. "Sold out – add it
@@ -175,10 +190,10 @@ search params for filters and tabs), Context API (`AuthContext`, `ToastContext`,
 | `utils/storage.js` | localStorage helpers (recently viewed games) |
 | `api.js` | `fetch` wrapper; streamed download with progress (`ReadableStream`) |
 | `LiveContext.jsx` | `EventSource` (Server-Sent Events) for real-time stock and prices |
-| other | `requestAnimationFrame` download bar, Clipboard API for license keys, `KeyboardEvent.getModifierState` for Caps Lock, keyboard shortcuts, `beforeunload` guard, `window.print()` receipts |
+| other | download progress bar, Clipboard API for license keys, `KeyboardEvent.getModifierState` for Caps Lock, Escape/Enter keys in dialogs and inline edits, `beforeunload` guard, `window.print()` receipts |
 
 **Real-time inventory:** the server pushes an event over Server-Sent Events whenever stock or prices change.
-Every open store page updates the "keys left" meter (it flashes) without a refresh. Try it with two
+Every open store page updates the stock label (it blinks) without a refresh. Try it with two
 browser windows: buy the last copies in one and watch the other.
 
 ---
@@ -218,21 +233,22 @@ client/
   src/main.jsx          providers; App.jsx: routes and guards
   src/context/          auth, toasts, confirm dialogs, live updates, shop state
   src/hooks/            reusable hooks
-  src/components/       common/ layout/ store/ admin/ charts/
+  src/components/       shared and store components; admin/ (forms, inline edit, SVG charts)
   src/pages/            Store, GameDetail, Cart, Library, Downloads, Orders, Wishlist,
                         Account, Login, Register, admin/*
-  src/styles/           base, layout, components, store, admin, print
+  src/index.css         all styles (layout, components, admin, responsive and print rules)
+  src/utils/            csv, validators, permissions, storage, formatting helpers
 ```
 
 ---
 
 ## 9. Suggested presentation flow (≈10 minutes)
 
-1. **Guest:** store page – spotlight, filters (genre + "On sale"), search with `/`. Click *Add to cart* → asked to sign in.
+1. **Guest:** store page – featured games, filters (genre + "On sale"), search. Click *Add to cart* → asked to sign in.
 2. **Sign up** a new account (show the inline errors and the strength meter first).
 3. **Customer** (`customer@gameshop.local`): game page → *System requirements* → *Buy now* → confirmation → order complete → *Download*. Then Library (license key), Download history, Wallet.
 4. Add an expensive game to the cart → "Not enough balance" warning → top up → checkout.
-5. **Second window as admin:** Dashboard updates live; Activity & SQL shows the INSERT/UPDATE/DELETE statements of the purchase.
+5. **Second window as admin:** Dashboard updates live; Logs shows the INSERT/UPDATE/DELETE statements of the purchase.
 6. **Admin:** change a price inline, restock a sold-out game (wishlisting customers get a notification), create a promotion, try to delete a sold game (blocked → hide instead), refund an order, open Reports and export CSV.
 7. **Manager:** locked sections and the "only administrators" messages. **Suspended account:** sign-in blocked with a message.
 
@@ -240,7 +256,16 @@ client/
 
 ## 10. Troubleshooting
 
-- **"Port 4000 is already in use"** – another copy of the server is running. Close it, or start with `PORT=4001` (then change the proxy in `client/vite.config.js`).
-- **`better-sqlite3` install error** – use an LTS version of Node.js (18, 20 or 22) so a prebuilt binary is downloaded.
+- **"Port 4000 is already in use"** – another copy of the server is still running. `npm run dev` checks this before
+  starting. On Linux see what holds the port with `lsof -i :4000` and stop it with `fuser -k 4000/tcp` (same for 5173).
+  `npm run dev` stops both apps with their whole process group on Ctrl+C, a closed terminal or a crash, so this should
+  not happen after a normal stop.
+- **`better-sqlite3` install error** – use Node.js 22 or 24 (LTS) so a prebuilt binary is downloaded; run `node -v` to check.
+  If it still tries to compile (`gyp ERR!`), install the build tools and run setup again:
+  `sudo apt install -y build-essential python3 && rm -rf server/node_modules && npm run setup`.
+- **`ENOSPC: System limit for number of file watchers reached`** (Linux) – Vite and `node --watch` watch many files. Raise the limit once:
+  `echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/60-file-watchers.conf && sudo sysctl --system`.
+- **`EACCES` / permission errors in `node_modules`** – never run `npm` with `sudo` inside the project. Fix the owner once:
+  `sudo chown -R "$USER" .` (in the project folder), then `npm run setup` again.
 - **Start from clean demo data** – stop the server, run `npm run reset-db`, start again.
-- **No internet during the presentation** – everything works offline; only the Google Fonts fall back to system fonts.
+- **No internet during the presentation** – everything works offline once `client/public/images/` is filled (`npm run images`); only the Google Fonts fall back to system fonts.

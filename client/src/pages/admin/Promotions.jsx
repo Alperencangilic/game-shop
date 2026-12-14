@@ -1,3 +1,4 @@
+// Admin panel - Promotions: list of discounts (active, upcoming, ended), create, end early or delete them
 import { useState } from 'react';
 import { api } from '../../api.js';
 import PromotionForm from '../../components/admin/PromotionForm.jsx';

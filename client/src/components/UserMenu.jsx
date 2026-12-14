@@ -1,3 +1,4 @@
+// Drop-down menu of the signed-in user: name, role, wallet balance, links to account pages and sign out
 import { useCallback, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';

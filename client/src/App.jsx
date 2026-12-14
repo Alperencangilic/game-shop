@@ -1,3 +1,4 @@
+// All routes of the app. Customer pages and the admin panel are wrapped in ProtectedRoute, which checks sign-in and role
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer.jsx';

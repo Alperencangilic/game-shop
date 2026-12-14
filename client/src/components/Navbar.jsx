@@ -1,3 +1,4 @@
+// Top navigation bar: logo, store link, admin panel link for staff, cart, notifications and the user menu or sign-in buttons
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useShop } from '../context/ShopContext.jsx';

@@ -1,3 +1,4 @@
+// Creates random license keys like GS-ABCDE-FGH23-JKLMN (crypto.randomBytes; letters that look alike, like O/0, are left out)
 import crypto from 'node:crypto';
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

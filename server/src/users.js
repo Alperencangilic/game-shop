@@ -1,3 +1,4 @@
+// Helpers for user rows: publicUser() removes private fields (password hash) before a user is sent to the browser
 import { db } from './db.js';
 import { ROLE_LABELS, permissionsFor } from './permissions.js';
 

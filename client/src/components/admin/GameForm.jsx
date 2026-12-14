@@ -1,3 +1,4 @@
+// Admin form to add or edit a product: details, price, stock, platforms and system requirements, with inline validation and an unsaved-changes guard
 import { useState } from 'react';
 import { api } from '../../api.js';
 import { useConfirm } from '../../context/ConfirmContext.jsx';

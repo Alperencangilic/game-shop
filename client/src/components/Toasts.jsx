@@ -1,3 +1,4 @@
+// Renders the toast messages (success / info / warning / error) kept in ToastContext, with an optional action button
 export default function Toasts({ toasts, onClose }) {
   return (
     <div className="toasts" aria-live="polite">

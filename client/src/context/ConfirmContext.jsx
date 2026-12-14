@@ -1,3 +1,4 @@
+// Context that gives every component a confirm(options) function returning a Promise<boolean>; it shows ConfirmDialog and resolves with the user's answer
 import { createContext, useCallback, useContext, useState } from 'react';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 

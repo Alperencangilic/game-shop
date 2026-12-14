@@ -15,9 +15,10 @@ export function useCheckout() {
   const toast = useToast();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
-  const [completedOrder, setCompletedOrder] = useState(null);
+  const [completedOrder, setCompletedOrder] = useState(null); // shown in the "order complete" dialog
 
   const checkout = async ({ games, totalCents, gameIds }) => {
+    // Warning 1: not enough money -> offer to open the wallet instead of sending a request that would fail
     const balance = user.balanceCents;
     if (balance < totalCents) {
       const topUp = await confirm({
@@ -30,6 +31,7 @@ export function useCheckout() {
       return null;
     }
 
+    // Warning 2: confirm the payment and show the balance before and after
     const ok = await confirm({
       title: games.length === 1 ? `Buy ${games[0].title}?` : `Buy ${games.length} products?`,
       message: `${formatMoney(totalCents)} will be paid from your wallet.`,
@@ -48,6 +50,7 @@ export function useCheckout() {
       setCompletedOrder(order);
       return order;
     } catch (err) {
+      // The server's message explains the problem (sold out, price changed...); reload the cart to show the new state
       toast.error(err.message);
       shop.reload().catch(() => {});
       return null;

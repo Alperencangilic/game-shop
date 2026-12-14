@@ -1,3 +1,4 @@
+// Game page: image, description, price, stock, system requirements, buy / cart / wishlist buttons, reviews and similar games
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import BuyButton from '../components/BuyButton.jsx';

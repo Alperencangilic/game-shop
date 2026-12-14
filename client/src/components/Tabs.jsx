@@ -1,3 +1,4 @@
+// Reusable tab bar (props: tabs, active, onChange); the parent keeps the active tab in its state
 export default function Tabs({ tabs, active, onChange }) {
   return (
     <div className="tabs">

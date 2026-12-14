@@ -1,3 +1,4 @@
+// Sign-in page: email and password with inline errors, Caps Lock warning, demo account buttons and the suspended-account message
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Alert } from '../components/Loading.jsx';
