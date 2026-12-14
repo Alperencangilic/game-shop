@@ -9,8 +9,8 @@ catalog, prices, stock, promotions, orders, user accounts and sales reports.
 | Student number | Name |
 |----------------|------|
 | 210201008 | Alperen Çangılıç |
-| 220205051 | 220205051Azra İdiz |
-| 240201010 | 240201010Sudenaz Balcı |
+| 220205051 | Azra İdiz |
+| 240201010 | Sudenaz Balcı |
 
 ---
 
