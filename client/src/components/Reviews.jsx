@@ -1,3 +1,4 @@
+// Reviews of one game: star average, list, and the form to write / edit / delete your own review
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api.js';

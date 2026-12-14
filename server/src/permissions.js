@@ -1,3 +1,4 @@
+// Roles and permissions: which role may do what. requirePermission() in middleware/auth.js checks this list on every protected request
 export const ROLES = ['customer', 'manager', 'admin'];
 
 export const ROLE_LABELS = {

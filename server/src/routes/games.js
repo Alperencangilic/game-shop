@@ -1,3 +1,4 @@
+// Public catalog API: game list with filters, genres, one game, similar games, and reviews (customers write, staff moderate)
 import { Router } from 'express';
 import { audit } from '../activity.js';
 import { AGE_RATINGS, GENRES, LOW_STOCK_LIMIT, MAX_BALANCE_CENTS, PLATFORMS, TOP_UP_AMOUNTS } from '../constants.js';

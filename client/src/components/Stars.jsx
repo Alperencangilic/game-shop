@@ -1,3 +1,4 @@
+// Star rating: read-only display, or clickable stars when onChange is given (review form)
 export function Stars({ value, count }) {
   if (value === null || value === undefined) return <span className="muted small">No reviews yet</span>;
   const full = Math.round(value);

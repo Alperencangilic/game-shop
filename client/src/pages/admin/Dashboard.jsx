@@ -1,3 +1,4 @@
+// Admin panel - Dashboard: last 30 days revenue, items sold, customers, stock alerts, daily revenue chart and top sellers (updates live)
 import { Link } from 'react-router-dom';
 import { api } from '../../api.js';
 import BarChart from '../../components/admin/BarChart.jsx';

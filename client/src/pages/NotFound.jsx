@@ -1,3 +1,4 @@
+// Page shown for an unknown address (404) with a link back to the store
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/Loading.jsx';
 

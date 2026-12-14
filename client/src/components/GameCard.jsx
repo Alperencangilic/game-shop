@@ -1,3 +1,4 @@
+// One product card in the store grid (props: game); shows image, genre, rating, stock, price and the buy / wishlist buttons
 import { Link } from 'react-router-dom';
 import { useShop } from '../context/ShopContext.jsx';
 import BuyButton from './BuyButton.jsx';

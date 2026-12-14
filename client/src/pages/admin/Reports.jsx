@@ -1,3 +1,4 @@
+// Admin panel - Reports: best-selling games, sales by day, revenue by genre, top customers, low stock; each table exports to CSV
 import { useState } from 'react';
 import BarChart from '../../components/admin/BarChart.jsx';
 import LineChart from '../../components/admin/LineChart.jsx';

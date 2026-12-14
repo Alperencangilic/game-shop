@@ -1,3 +1,4 @@
+// Download history of the customer (which file, when) with options to delete one entry or clear the history
 import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { EmptyState, ErrorBox, Loading } from '../components/Loading.jsx';

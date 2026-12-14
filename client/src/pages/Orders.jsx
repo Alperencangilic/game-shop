@@ -1,3 +1,4 @@
+// Customer's order history: every order with its items, prices paid, status (paid / refunded) and a printable receipt
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState, ErrorBox, Loading } from '../components/Loading.jsx';

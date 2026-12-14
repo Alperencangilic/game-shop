@@ -1,3 +1,4 @@
+// Customer's library: owned games and codes with license keys, filters by type, and download buttons
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DownloadButton from '../components/DownloadButton.jsx';

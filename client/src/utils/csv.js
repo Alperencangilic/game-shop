@@ -1,3 +1,4 @@
+// Vanilla JS: turns table rows into CSV text and downloads it as a file with Blob + a temporary <a download> link
 import { saveBlob } from '../api.js';
 
 export function toCsv(rows, columns) {

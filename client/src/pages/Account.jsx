@@ -1,3 +1,4 @@
+// Account page with tabs: profile, password change, wallet (balance, top-up, history) and deleting the account
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
