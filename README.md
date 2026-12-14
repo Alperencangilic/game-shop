@@ -8,9 +8,9 @@ catalog, prices, stock, promotions, orders, user accounts and sales reports.
 
 | Student number | Name | Responsible for |
 |----------------|------|-----------------|
-| ……………… | Alperen ……………… | Database, roles and permissions, admin panel (products, promotions, orders, users, reports, logs) |
-| ……………… | ……………… | Store and customer side: catalog, game page, cart, checkout, library, downloads, recommendations, live stock |
-| ……………… | ……………… | Web design and layout, sign up / sign in / account, warning system (toasts, dialogs, notifications) |
+| 210201008 | Alperen Çangılıç | Database, roles and permissions, admin panel (products, promotions, orders, users, reports, logs) |
+| 220205051 | Azra İdiz | Web design and layout, sign up / sign in / account, warning system (toasts, dialogs, notifications) |
+| 240201010 | Sudenaz Balcı | Store and customer side: catalog, game page, cart, checkout, library, downloads, recommendations, live stock |
 
 ---
 
