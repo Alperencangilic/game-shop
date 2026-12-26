@@ -6,7 +6,7 @@
   margin-top: 0;
 }
 
-/* form in columns */
+/* form */
 .form-grid {
   display: flex;
   flex-wrap: wrap;

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import client from '../../api';
 import Card from '../UI/Card';
 
-//today as yyyy-mm-dd
+//today's date
 const today = new Date().toLocaleDateString('en-CA');
 
 const Promotions = (props) => {
@@ -25,7 +25,7 @@ const Promotions = (props) => {
     });
   }, [refresh]);
 
-  //reload promotions and games
+  //reload promotions
   const reload = () => {
     setRefresh(refresh + 1);
     props.onChange();

@@ -3,7 +3,7 @@ import React from 'react';
 import GameItem from '../Games/GameItem';
 import '../Games/GameList.css';
 
-//personalized recommendations
+//recommended games
 const Recommendations = (props) => {
   //owned game ids
   const ownedIds = props.library.map((item) => item.gameId);
@@ -16,7 +16,7 @@ const Recommendations = (props) => {
     }
   });
 
-  //same genre, not owned, in stock
+  //games from same genres
   let recommended = props.games.filter(
     (game) =>
       game.type === 'game' &&
@@ -26,7 +26,7 @@ const Recommendations = (props) => {
   );
   let info = 'Because you like ' + ownedGenres.join(', ') + ' games';
 
-  //nothing found, show games on sale
+  //if empty show games on sale
   if (recommended.length === 0) {
     recommended = props.games.filter((game) => game.type === 'game' && !ownedIds.includes(game.id) && game.discount > 0);
     info = 'Games on sale now';

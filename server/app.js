@@ -28,8 +28,6 @@ function sendResult(response, result) {
         });
 }
 
-//USERS
-
 //register
 app.post('/register', (request, response) => {
     const { name, email, password } = request.body;
@@ -50,8 +48,6 @@ app.post('/login', (request, response) => {
     sendResult(response, db.loginUser(email, password));
 });
 
-//GAMES
-
 //read all games
 app.get('/getAllGames', (request, response) => {
     const db = dbService.getDbServiceInstance();
@@ -65,7 +61,7 @@ app.get('/getGame/:id', (request, response) => {
     sendResult(response, db.getGameById(id));
 });
 
-//create game
+//add game
 app.post('/insertGame', (request, response) => {
     const { userId, game } = request.body;
     const db = dbService.getDbServiceInstance();
@@ -86,8 +82,6 @@ app.delete('/deleteGame/:id/:userId', (request, response) => {
     sendResult(response, db.deleteGameById(userId, id));
 });
 
-//PURCHASE
-
 //buy game
 app.post('/buyGame', (request, response) => {
     const { userId, gameId, coupon } = request.body;
@@ -101,8 +95,6 @@ app.get('/getLibrary/:userId', (request, response) => {
     const db = dbService.getDbServiceInstance();
     sendResult(response, db.getLibrary(userId));
 });
-
-//DOWNLOADS
 
 //download game
 app.post('/insertDownload', (request, response) => {
@@ -118,15 +110,13 @@ app.get('/getDownloads/:userId', (request, response) => {
     sendResult(response, db.getDownloads(userId));
 });
 
-//PROMOTIONS
-
 //read promotions
 app.get('/getAllPromotions', (request, response) => {
     const db = dbService.getDbServiceInstance();
     sendResult(response, db.getAllPromotions());
 });
 
-//create promotion
+//add promotion
 app.post('/insertPromotion', (request, response) => {
     const { userId, title, gameId, discount, endDate } = request.body;
     const db = dbService.getDbServiceInstance();
@@ -139,8 +129,6 @@ app.delete('/deletePromotion/:id/:userId', (request, response) => {
     const db = dbService.getDbServiceInstance();
     sendResult(response, db.deletePromotionById(userId, id));
 });
-
-//REPORTS
 
 //best-selling report
 app.get('/getReports/:userId', (request, response) => {

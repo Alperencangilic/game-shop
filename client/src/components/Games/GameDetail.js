@@ -46,7 +46,7 @@ const GameDetail = (props) => {
     if (!ok) return;
 
     setStatus('buying');
-    //sending order and coupon to database
+    //sending order to database
     client
       .post('/buyGame', { userId: props.user.id, gameId: game.id, coupon: coupon.trim() })
       .then((response) => {
@@ -59,7 +59,7 @@ const GameDetail = (props) => {
           setCoupon('');
         }
         setStatus('ready');
-        //new stock
+        //reload stock
         setRefresh(refresh + 1);
       })
       .catch(() => {
@@ -109,7 +109,7 @@ const GameDetail = (props) => {
           <GamePrice price={game.price} discount={game.discount} />
           <StockInfo stock={game.stock} />
 
-          {/* only customers and guests can buy */}
+          {/* admin cannot buy */}
           {!isAdmin && game.stock > 0 && (
             <div className="game-detail__coupon">
               <label htmlFor="coupon">Coupon code</label>

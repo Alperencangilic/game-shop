@@ -28,7 +28,7 @@ const GameForm = (props) => {
   const [error, setError] = useState(null);
   const [message, setMessage] = useState(null);
 
-  //all inputs use this
+  //input change
   const changeHandler = (event) => {
     const name = event.target.name;
     const value = event.target.value;
@@ -127,7 +127,7 @@ const GameForm = (props) => {
           <textarea name="description" value={userInput.description} onChange={changeHandler} />
         </div>
 
-        {/* only games have requirements */}
+        {/* requirements */}
         {userInput.type === 'game' && (
           <>
             <h4>System requirements (minimum)</h4>

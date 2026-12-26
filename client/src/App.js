@@ -14,10 +14,10 @@ function App() {
   const [user, setUser] = useState(null);
   //current page
   const [page, setPage] = useState('store');
-  //game for detail page
+  //selected game
   const [selectedGameId, setSelectedGameId] = useState(null);
 
-  //user from Login.js and Register.js
+  //after login
   const loginHandler = (loggedUser) => {
     setUser(loggedUser);
     if (loggedUser.role === 'admin') {

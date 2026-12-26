@@ -9,7 +9,7 @@ const GameTable = (props) => {
   const [error, setError] = useState(null);
   const [searchText, setSearchText] = useState('');
 
-  //save new price and stock
+  //save price and stock
   const saveHandler = (id, price, stock) => {
     //check values
     if (!(Number(price) > 0)) {

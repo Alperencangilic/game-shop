@@ -14,7 +14,7 @@ const Library = (props) => {
   const [message, setMessage] = useState(null);
   const [refresh, setRefresh] = useState(0);
 
-  //get purchased games and download history
+  //get library and downloads
   useEffect(() => {
     client
       .get('/getLibrary/' + props.user.id)
@@ -36,7 +36,7 @@ const Library = (props) => {
     });
   }, [props.user.id, refresh]);
 
-  //get games for recommendations
+  //get all games
   useEffect(() => {
     client.get('/getAllGames').then((response) => {
       if (!response.data.error) {

@@ -13,7 +13,7 @@ const connection = mysql.createConnection({
     database: process.env.DB_NAME,
     port: process.env.DB_PORT,
     decimalNumbers: true, //prices as number
-    allowPublicKeyRetrieval: true //MySQL 8 password login
+    allowPublicKeyRetrieval: true //for MySQL 8 login
 });
 
 connection.connect((err) => {
@@ -34,17 +34,17 @@ function runQuery(query, values) {
     });
 }
 
-//random license key like GS-AB12C-3DE45
+//random license key
 function createLicenseKey() {
     const part1 = Math.random().toString(36).substring(2, 7).toUpperCase();
     const part2 = Math.random().toString(36).substring(2, 7).toUpperCase();
     return 'GS-' + part1 + '-' + part2;
 }
 
-//games with active promotion
+//games with promotion
 const GAME_QUERY = "SELECT games.*, (SELECT MAX(discount) FROM promotions WHERE promotions.gameId = games.id AND promotions.endDate >= CURDATE()) AS discount FROM games";
 
-//coupon code for 10% off
+//coupon code
 const COUPON_CODE = 'STUDENT10';
 const COUPON_DISCOUNT = 10;
 
@@ -52,8 +52,6 @@ class DbService {
     static getDbServiceInstance() {
         return instance ? instance : new DbService();
     }
-
-    //USERS
 
     //sign up
     async registerUser(name, email, password) {
@@ -87,7 +85,7 @@ class DbService {
         return users[0];
     }
 
-    //role of user
+    //get user role
     async getUserRole(userId) {
         const users = await runQuery("SELECT role FROM users WHERE id = ?;", [userId]);
         if (users.length === 0) return null;
@@ -99,8 +97,6 @@ class DbService {
         const role = await this.getUserRole(userId);
         return role === 'admin';
     }
-
-    //GAMES
 
     //get all games
     async getAllGames() {
@@ -116,7 +112,7 @@ class DbService {
         return games[0];
     }
 
-    //add new game (admin)
+    //add new game
     async insertNewGame(userId, game) {
         const admin = await this.isAdmin(userId);
         if (!admin) return { error: 'Only admin can add games' };
@@ -134,7 +130,7 @@ class DbService {
         return { id: result.insertId, name: game.name };
     }
 
-    //update price and stock (admin)
+    //update price and stock
     async updateGame(userId, id, price, stock) {
         const admin = await this.isAdmin(userId);
         if (!admin) return { error: 'Only admin can update games' };
@@ -146,12 +142,12 @@ class DbService {
         return { updated: result.affectedRows === 1 };
     }
 
-    //delete game (admin)
+    //delete game
     async deleteGameById(userId, id) {
         const admin = await this.isAdmin(userId);
         if (!admin) return { error: 'Only admin can delete games' };
 
-        //sold games stay for reports
+        //sold games cannot be deleted
         const orders = await runQuery("SELECT COUNT(*) AS total FROM orders WHERE gameId = ?;", [id]);
         if (orders[0].total > 0) {
             return { error: 'This game was sold before, it cannot be deleted. Set its stock to 0 instead.' };
@@ -159,8 +155,6 @@ class DbService {
         const result = await runQuery("DELETE FROM games WHERE id = ?;", [id]);
         return { deleted: result.affectedRows === 1 };
     }
-
-    //PURCHASE
 
     //buy game
     async buyGame(userId, gameId, coupon) {
@@ -171,7 +165,7 @@ class DbService {
         if (game.error) return game;
         if (game.stock <= 0) return { error: 'Sorry, this game is out of stock' };
 
-        //a game can be bought only once
+        //check if user has the game
         if (game.type === 'game') {
             const owned = await runQuery("SELECT id FROM orders WHERE userId = ? AND gameId = ?;", [userId, gameId]);
             if (owned.length > 0) return { error: 'You already own this game. You can download it from My Library.' };
@@ -212,15 +206,13 @@ class DbService {
         };
     }
 
-    //purchased games of user
+    //get purchased games
     async getLibrary(userId) {
         return await runQuery(
             "SELECT orders.id, orders.gameId, orders.price, orders.licenseKey, orders.dateEntered, games.name, games.type, games.genre, games.image FROM orders JOIN games ON games.id = orders.gameId WHERE orders.userId = ? ORDER BY orders.id DESC;",
             [userId]
         );
     }
-
-    //DOWNLOADS
 
     //save download
     async insertDownload(userId, gameId) {
@@ -243,8 +235,6 @@ class DbService {
         );
     }
 
-    //PROMOTIONS
-
     //get all promotions
     async getAllPromotions() {
         return await runQuery(
@@ -253,7 +243,7 @@ class DbService {
         );
     }
 
-    //add promotion (admin)
+    //add promotion
     async insertPromotion(userId, title, gameId, discount, endDate) {
         const admin = await this.isAdmin(userId);
         if (!admin) return { error: 'Only admin can add promotions' };
@@ -268,7 +258,7 @@ class DbService {
         return { id: result.insertId, title: title };
     }
 
-    //delete promotion (admin)
+    //delete promotion
     async deletePromotionById(userId, id) {
         const admin = await this.isAdmin(userId);
         if (!admin) return { error: 'Only admin can delete promotions' };
@@ -277,9 +267,7 @@ class DbService {
         return { deleted: result.affectedRows === 1 };
     }
 
-    //REPORTS
-
-    //best-selling games and totals (admin)
+    //best-selling report
     async getReports(userId) {
         const admin = await this.isAdmin(userId);
         if (!admin) return { error: 'Only admin can see reports' };

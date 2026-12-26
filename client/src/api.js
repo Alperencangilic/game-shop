@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-//connect with server app.js
+//connect with app.js
 const client = axios.create({
   baseURL: 'http://localhost:5000'
 });

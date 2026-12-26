@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-//one row of game table
+//game table row
 const GameRow = (props) => {
   const game = props.game;
   const [editing, setEditing] = useState(false);

@@ -12,7 +12,7 @@ const AdminPanel = (props) => {
   const [games, setGames] = useState([]);
   const [refresh, setRefresh] = useState(0);
 
-  //get all games for tables
+  //get all games
   useEffect(() => {
     client.get('/getAllGames').then((response) => {
       if (!response.data.error) {
@@ -21,7 +21,7 @@ const AdminPanel = (props) => {
     });
   }, [refresh]);
 
-  //reload after add, update, delete
+  //reload games
   const changeHandler = () => {
     setRefresh(refresh + 1);
   };

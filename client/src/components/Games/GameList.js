@@ -34,14 +34,14 @@ const GameList = (props) => {
     };
 
     loadGames();
-    //real-time stock, reload every 5 seconds
+    //reload every 5 seconds
     const timer = setInterval(loadGames, 5000);
     return () => {
       clearInterval(timer);
     };
   }, []);
 
-  //genre list for select
+  //genre list
   const genres = [];
   games.forEach((game) => {
     if (!genres.includes(game.genre)) {
@@ -49,7 +49,7 @@ const GameList = (props) => {
     }
   });
 
-  //filter by name, type and genre
+  //filter games
   const filteredGames = games.filter((game) => {
     const nameOk = game.name.toLowerCase().includes(searchText.toLowerCase());
     const typeOk = filteredType === 'all' || game.type === filteredType;

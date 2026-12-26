@@ -1,5 +1,5 @@
 -- Game Shop database
--- Run this file in MySQL Workbench (File > Open SQL Script > Execute)
+-- Run this file in MySQL Workbench
 
 -- Creating Database
 DROP DATABASE IF EXISTS gameshop;
@@ -45,7 +45,7 @@ CREATE TABLE promotions (
   FOREIGN KEY (gameId) REFERENCES games(id) ON DELETE CASCADE
 );
 
--- Creating orders table (purchased games)
+-- Creating orders table
 CREATE TABLE orders (
   id INT AUTO_INCREMENT PRIMARY KEY,
   userId INT NOT NULL,
@@ -57,7 +57,7 @@ CREATE TABLE orders (
   FOREIGN KEY (gameId) REFERENCES games(id)
 );
 
--- Creating downloads table (download history)
+-- Creating downloads table
 CREATE TABLE downloads (
   id INT AUTO_INCREMENT PRIMARY KEY,
   userId INT NOT NULL,
@@ -75,7 +75,7 @@ INSERT INTO users (name, email, password, role, dateEntered) VALUES
 ('Mert Aydin', 'mert@gameshop.local', 'customer123', 'customer', NOW()),
 ('Selin Acar', 'selin@gameshop.local', 'customer123', 'customer', NOW());
 
--- Games and game codes
+-- Demo games
 INSERT INTO games (name, type, genre, developer, releaseYear, price, stock, image, description, os, cpu, gpu, ram, storage) VALUES
 ('Grand Theft Auto V Enhanced', 'game', 'Action', 'Rockstar North', 2025, 44.99, 40, '/images/grand-theft-auto-v-enhanced.jpg', 'Open-world crime game set in Los Santos. Follow three criminals through a story full of heists, or play GTA Online with friends.', 'Windows 10 (latest service pack)', 'Intel Core i7-4770 | AMD FX-9590', 'NVIDIA GeForce GTX 1630 (4GB VRAM) | AMD Radeon RX 6400 (4GB VRAM)', '8 GB', '105 GB'),
 ('Red Dead Redemption 2', 'game', 'Adventure', 'Rockstar Games', 2019, 59.99, 30, '/images/red-dead-redemption-2.jpg', 'Arthur Morgan and the Van der Linde gang try to survive at the end of the Wild West era. Huge open world and a long story.', 'Windows 10 - 64-bit', 'Intel Core i5-2500K / AMD FX-6300', 'Nvidia GeForce GTX 770 2GB / AMD Radeon R9 280 3GB', '8 GB', '150 GB'),
