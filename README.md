@@ -11,9 +11,9 @@ The project uses only the topics of the course: React components, props, state, 
 
 | Student number | Name | Responsible for |
 |----------------|------|-----------------|
-| 210201008 | Alperen Çangılıç | Database (`database.sql`), back-end (`app.js`, `dbService.js`), admin panel |
-| 220205051 | Azra İdiz | Web design (CSS), sign up / sign in, warning messages |
-| 240201010 | Sudenaz Balcı | Store side: game catalog, game page, purchase, library, downloads, recommendations |
+| 210201008 | Alperen Çangılıç | Database (`database.sql`), back-end (`app.js`, `dbService.js`), `api.js`, admin game table (`GameTable.js`, `GameRow.js`), best-selling report (`Reports.js`) |
+| 220205051 | Azra İdiz | React side: app flow (`App.js`, `index.js`), sign up / sign in (`Login.js`, `Register.js`), game list, search and filter logic (`GameList.js`), game page and purchase (`GameDetail.js`), library, downloads and recommendations (`Library.js`, `Downloads.js`, `Recommendations.js`), promotions (`Promotions.js`) |
+| 240201010 | Sudenaz Balcı | HTML/CSS design (`index.html`, all `.css` files), menu (`Header.js`), `Card.js`, game card, price and stock (`GameItem.js`, `GamePrice.js`, `StockInfo.js`), system requirements (`Requirements.js`), search box and filters (`GamesFilter.js`), add game form (`GameForm.js`), admin panel menu (`AdminPanel.js`) |
 
 ---
 
