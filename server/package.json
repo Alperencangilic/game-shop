@@ -1,26 +1,22 @@
 {
-  "name": "game-shop-server",
+  "name": "server",
   "version": "1.0.0",
-  "description": "Game Shop API (Express + SQLite)",
-  "main": "src/index.js",
+  "description": "Game Shop back-end (Express + MySQL)",
+  "main": "app.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "reset-db": "node scripts/reset-db.js",
-    "images": "node scripts/download-images.js"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
-  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^13.0.3",
-    "cookie-parser": "^1.4.7",
-    "express": "^5.3.0",
-    "express-rate-limit": "^8.7.1",
-    "helmet": "^8.3.0",
-    "jsonwebtoken": "^9.0.3"
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
   },
-  "private": true,
-  "engines": {
-    "node": ">=22"
+  "devDependencies": {
+    "nodemon": "^3.1.9"
   }
 }

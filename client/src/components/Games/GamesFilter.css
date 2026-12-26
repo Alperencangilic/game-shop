@@ -1,0 +1,14 @@
+.games-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background-color: #a892ee;
+}
+
+.games-filter__control {
+  flex: 1;
+  min-width: 200px;
+}
